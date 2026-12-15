@@ -63,7 +63,8 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 - Two speakers: the casualty at −1.0°, inside the ±12° window, and another voice at −36.2°.
 - The −36.2° speaker was marked an interferer. Both MVDRs put a null toward it, and 2.77 s where it talked alone were muted.
 - Transcript: *"My leg it hurts please help my leg I can't stand up I need help please"*.
-- The LFM returned **NORMAL** with no injury listed. This follows its instructions: it leaves out a region when the type of injury is unknown ("only hurting"). The casualty never said what kind of injury it was, or which leg.
+- **Correct triage:** NORMAL, with a leg injury. The casualty didn't say which leg or what kind of injury.
+- **The LFM got this wrong:** it returned NORMAL with `No Region` / `No Injury`. Its instructions drop any injury whose type isn't stated, so a stated injury of unknown type is lost. This is a known gap.
 
 ### 03 · Right calf injury
 
@@ -78,7 +79,7 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 - The casualty was at −0.8° and a second voice at +93.2°. The second voice was nulled, and 0.67 s was muted.
 - Transcript: *"I'm starting to get out of my right leg out of my right calf"*.
 - The LFM returned **NORMAL** with `LegRight Closed`.
-- The region is clearly right. The start of the sentence doesn't read cleanly, so the type `Closed` can't be checked against the transcript.
+- **Correct triage:** NORMAL, with a **LegRight** injury. The LFM got the region right. The start of the sentence doesn't read cleanly, so its type `Closed` can't be checked against the transcript.
 
 ### 04 · Knee and hand injuries
 
@@ -121,8 +122,9 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 - The casualty was at +9.8°, near the edge of the window but inside it. A second speaker at +122.0° was nulled, and 2.18 s was muted.
 - Transcript: *"I can't move my leg my left leg it's injured please help"*.
-- The LFM returned **NORMAL** with no injury listed. As in example 02, the region is clear (left leg) but the type isn't, so the LFM's instructions leave it out.
-- The rover gets leg injuries from the trauma vision model as well, so this is a limit of the audio branch on its own.
+- **Correct triage:** NORMAL, with a **LegLeft** injury. The casualty names the left leg and says it is injured, but not what kind of injury.
+- **The LFM got this wrong:** it returned NORMAL with `No Region` / `No Injury`, for the same reason as example 02.
+- The rover also gets leg injuries from the trauma vision model, which can cover this miss. The audio branch on its own can't.
 
 ## What to look out for
 
