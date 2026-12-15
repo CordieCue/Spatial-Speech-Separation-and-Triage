@@ -1,0 +1,125 @@
+"""100 more hand-written test examples in four difficulty levels (none are in the training data).
+
+Same entry format and label conventions as new_examples_200.py.
+"""
+import json
+
+from new_examples_200 import AB, ABS, N, build
+
+STORY = ("We were on the second floor when the alarm went off, and everyone started running for the stairs, "
+         "and I remember thinking I should have taken the other exit. Somebody pushed past me and I went down "
+         "the last few steps. I landed badly. ")
+BB = "My %s is bruised and bleeding. "
+
+RAW = [
+    # ---- easy: one plain statement
+    ("easy", "plain injury", "My left hand is bleeding.", N, "AL:o"),
+    ("easy", "plain injury", "My right foot is broken.", N, "LR:c"),
+    ("easy", "plain injury", "My back is burned.", N, "TB:b"),
+    ("easy", "plain injury", "My head is bruised.", N, "H:c"),
+    ("easy", "plain injury", "My right arm has been cut off.", N, "AR:a"),
+    ("easy", "plain injury", "My chest is bleeding and my left leg is broken.", N, "TF:o LL:c"),
+    ("easy", "plain injury", "Both arms are burned.", N, "AR:b AL:b"),
+    ("easy", "plain injury", "My stomach hurts.", N, "TF:x"),
+    ("easy", "plain injury", "My left knee is cut and my right knee is bruised.", N, "LL:o LR:c"),
+    ("easy", "plain injury", "My face is bleeding.", N, "H:o"),
+    ("easy", "plain injury", "My right hand is trapped, I can't see it.", N, "AR:x"),
+    ("easy", "plain injury", "My left ankle is swollen.", N, "LL:c"),
+    ("easy", "no injuries", "I'm okay, I'm not hurt.", N, ""),
+    ("easy", "no injuries", "No injuries anywhere.", N, ""),
+    ("easy", "abnormal speech", "Where is this? Who are all of you?", AB, None),
+    ("easy", "abnormal speech", "Aaargh! Aaargh!", AB, None),
+    ("easy", "abnormal speech", "Help, help, please help!", AB, None),
+    ("easy", "abnormal speech", "Mm, yeah, mm.", AB, None),
+    ("easy", "no response", "[no answer given]", ABS, None),
+    ("easy", "no response", "[silent]", ABS, None),
+    # ---- medium: everyday wording, several injuries, uninjured parts named
+    ("medium", "plain injury", "The kettle tipped over and scalded my left thigh.", N, "LL:b"),
+    ("medium", "plain injury", "I slammed my right hand in the car door, it's swollen and I can't move the fingers.", N, "AR:c"),
+    ("medium", "plain injury", "A shard of glass is stuck in my forehead and it's bleeding.", N, "H:o"),
+    ("medium", "plain injury", "My right foot was run over, it's broken and bleeding.", N, "LR:c LR:o"),
+    ("medium", "plain injury", "The saw took my left hand off at the wrist.", N, "AL:a"),
+    ("medium", "several injuries", "My belly is cut open and both my legs are burned.", N, "TF:o LR:b LL:b"),
+    ("medium", "several injuries", "I fell on my back and it's bruised, and my right elbow is bleeding.", N, "TB:c AR:o"),
+    ("medium", "several injuries", "My legs are pinned, I can't check them, and my chest is bruised.", N, "LR:x LL:x TF:c"),
+    ("medium", "several injuries", "My left shoulder is burned, my right shoulder is cut.", N, "AL:b AR:o"),
+    ("medium", "several injuries", "Head is fine. Left arm is broken. Right leg is bleeding.", N, "AL:c LR:o"),
+    ("medium", "several injuries", "My torso is bleeding.", N, "TF:o TB:o"),
+    ("medium", "several injuries", "My right thigh is fractured and my left thigh is burned.", N, "LR:c LL:b"),
+    ("medium", "several injuries", "Both ankles are sprained and my nose is bleeding.", N, "LR:c LL:c H:o"),
+    ("medium", "several injuries", "I've got a burn on my neck and a bruise on my left shin.", N, "H:b LL:c"),
+    ("medium", "several injuries", "My left arm is trapped under the car, I can't feel it. My right arm is fine.", N, "AL:x"),
+    ("medium", "several injuries", "My back hurts and my left foot is cut.", N, "TB:x LL:o"),
+    ("medium", "several injuries", "My right ear is bleeding and my chest is bruised.", N, "H:o TF:c"),
+    ("medium", "several injuries", "My hands are both cut and my face is burned.", N, "AR:o AL:o H:b"),
+    ("medium", "several injuries", "My arms are okay but my left leg is gone below the knee.", N, "LL:a"),
+    ("medium", "no injuries", "I'm unhurt, I was in the other room.", N, ""),
+    ("medium", "no injuries", "Nothing's wrong with me, I just feel dizzy.", N, ""),
+    ("medium", "no injuries", "My head, arms and legs are fine and so is my torso.", N, ""),
+    ("medium", "abnormal speech", "I have to catch the train, where's my ticket?", AB, None),
+    ("medium", "abnormal speech", "Why is the floor made of water? Tell them to stop.", AB, None),
+    ("medium", "abnormal speech", "Please, please, somebody, please!", AB, None),
+    ("medium", "abnormal speech", "Ohhh... ohhh... nnngh...", AB, None),
+    ("medium", "abnormal speech", "Hm, okay, yeah.", AB, None),
+    ("medium", "abnormal speech", "Is my brother here? He was driving the tractor.", AB, None),
+    ("medium", "no response", "[looks away, says nothing]", ABS, None),
+    ("medium", "no response", "[no audible reply]", ABS, None),
+    # ---- hard: negation, other people, history, corrections, long lists, typos, distress
+    ("hard", "negation", "My right arm isn't hurt at all.", N, ""),
+    ("hard", "negation", "My left leg is not broken, just sore.", N, "LL:x"),
+    ("hard", "negation", "My head doesn't hurt, my arms don't hurt, but my back really hurts.", N, "TB:x"),
+    ("hard", "other people", "My colleague's leg is crushed. I only have a cut on my right hand.", N, "AR:o"),
+    ("hard", "other people", "The man next to me has a head wound. I'm not injured.", N, ""),
+    ("hard", "past injury", "I broke my left arm last month and it's in a cast, but today I only burned my right hand.", N, "AR:b"),
+    ("hard", "past injury", "I had a bad back before this, it's no worse. The new injury is a cut on my left knee.", N, "LL:o"),
+    ("hard", "correction", "It's my left leg, no wait, my right leg that's bleeding.", N, "LR:o"),
+    ("hard", "correction", "My right hand is fine, actually no, it's burned.", N, "AR:b"),
+    ("hard", "left/right wording", "The explosion left my left ear bleeding.", N, "H:o"),
+    ("hard", "left/right wording", "I have nothing left in my right leg, it's numb and I can't see it.", N, "LR:x"),
+    ("hard", "left/right wording", "My right leg is trapped, and my left leg, the one that's free, is bleeding.", N, "LR:x LL:o"),
+    ("hard", "several types", "Both my legs are broken and my left one is also bleeding.", N, "LR:c LL:c LL:o"),
+    ("hard", "several types", "My right arm is burned from the shoulder to the hand, and the hand is also bleeding.", N, "AR:b AR:o"),
+    ("hard", "long list", "My head is cut, my chest is cut, my back is cut, my right arm is cut and my left leg is cut.", N, "H:o TF:o TB:o AR:o LL:o"),
+    ("hard", "long list", "My skull is broken, both arms are broken, both legs are broken and my chest is bleeding.", N, "H:c AR:c AL:c LR:c LL:c TF:o"),
+    ("hard", "long list", "Burns on my face, chest, back, both arms and both legs.", N, "H:b TF:b TB:b AR:b AL:b LR:b LL:b"),
+    ("hard", "long list", "The only thing that isn't injured is my head. Both arms and both legs are burned, and so is my torso.", N, "AR:b AL:b LR:b LL:b TF:b TB:b"),
+    ("hard", "typos and terse", "my lft arm is brokn and my rght leg is bleding", N, "AL:c LR:o"),
+    ("hard", "typos and terse", "left hand: burned. right hand: burned. chest: fine. back: cut.", N, "AL:b AR:b TB:o"),
+    ("hard", "hedged", "I think, maybe, my left wrist might be broken, I'm not sure.", N, "AL:c"),
+    ("hard", "hedged", "It's probably nothing, but my chest is bleeding a little.", N, "TF:o"),
+    ("hard", "hedged", "A beam fell on my right leg an hour ago; I got it out, and now it's swollen and purple.", N, "LR:c"),
+    ("hard", "long story", STORY + "My left ankle is swollen and I can't put weight on it, and there's a cut on my right palm that's bleeding.", N, "LL:c AR:o"),
+    ("hard", "distress naming injury", "Oh god, my left arm, it's broken, it's broken!", N, "AL:c"),
+    ("hard", "distress naming injury", "Aaah, my head, my head is bleeding!", N, "H:o"),
+    ("hard", "abnormal speech", "I can't breathe! I can't breathe!", AB, None),
+    ("hard", "abnormal speech", "My arm is a tree and my legs went to school without me.", AB, None),
+    ("hard", "abnormal speech", "Is it my turn? I've got a cut on my, no, where's the dog?", AB, None),
+    ("hard", "no response", "...", ABS, None),
+    # ---- very hard: jargon, mixed language, double negatives, groupings by side, 12 pairs
+    ("very hard", "medical jargon", "Comminuted fracture of the right femur and a laceration over the left eyebrow.", N, "LR:c H:o"),
+    ("very hard", "medical jargon", "Partial-thickness burns to the anterior chest and the left upper arm.", N, "TF:b AL:b"),
+    ("very hard", "medical jargon", "GSW right shoulder, exit wound in the back.", N, "AR:o TB:o"),
+    ("very hard", "medical jargon", "Traumatic amputation of the left leg above the knee, and a closed fracture of the right wrist.", N, "LL:a AR:c"),
+    ("very hard", "mixed language", "Mera daaya haath jal gaya hai aur baayein pair se khoon nikal raha hai.", N, "AR:b LL:o"),
+    ("very hard", "mixed language", "My left haath is broken and right leg mein cut hai, bleeding ho rahi hai.", N, "AL:c LR:o"),
+    ("very hard", "double negative", "Not that my left arm isn't hurt, it is, it's broken, but the right arm is worse, it's gone.", N, "AL:c AR:a"),
+    ("very hard", "double negative", "Neither of my legs is injured, and neither arm, but my head, my chest and my back are all bleeding.", N, "H:o TF:o TB:o"),
+    ("very hard", "conditional", "If you press on my stomach it hurts, otherwise nothing.", N, "TF:x"),
+    ("very hard", "grouped by side", "My right side is all burned: right arm, right leg and the right side of my face.", N, "AR:b LR:b H:b"),
+    ("very hard", "grouped by side", "Everything on my left is broken, the arm and the leg, and on the right the arm is cut and the leg is burned.", N, "AL:c LL:c AR:o LR:b"),
+    ("very hard", "grouped by side", "The right arm is the one that's cut; the left arm is the one that's burned; the right leg is the one that's broken; the left leg is fine.", N, "AR:o AL:b LR:c"),
+    ("very hard", "repetition", "My head is bleeding. My head is bleeding. I already said, my head is bleeding.", N, "H:o"),
+    ("very hard", "three types one part", "My right leg is broken, bleeding and burned.", N, "LR:c LR:o LR:b"),
+    ("very hard", "other people", "My son has a broken arm and my wife's leg is bleeding. As for me, my back is burned.", N, "TB:b"),
+    ("very hard", "reported", "They told me my right leg was amputated but I can still feel it.", N, "LR:a"),
+    ("very hard", "reported", "Please write down that I have no injuries, even though my left leg is broken.", N, "LL:c"),
+    ("very hard", "twelve pairs", (BB % "head") + (BB % "chest") + (BB % "right arm") + (BB % "left arm") + (BB % "right leg") + (BB % "left leg").strip(),
+     N, "H:c H:o TF:c TF:o AR:c AR:o AL:c AL:o LR:c LR:o LL:c LL:o"),
+    ("very hard", "broken speech", "left... leg... broken... right... arm... bleeding...", N, "LL:c AR:o"),
+    ("very hard", "broken speech", "my   left    arm,,, is BROKEN!!! and my right LEG is... is bleeding??", N, "AL:c LR:o"),
+]
+
+if __name__ == "__main__":
+    data = build(RAW)
+    json.dump(data, open("new_examples_100.json", "w"), indent=2, ensure_ascii=False)
+    print(len(data), "examples written")

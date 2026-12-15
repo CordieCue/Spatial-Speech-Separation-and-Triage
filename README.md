@@ -34,6 +34,10 @@ Six real field takes are in [examples/](examples/README.md). Each one has the au
 
 ![Stages of take 02](examples/02_second_speaker_nulled/overview.png)
 
+## Training
+
+[training/](training/README.md) has the scripts that fine-tuned the LFM2.5-350M triage model (versions up to v20) and the Whisper LoRA. The rover's `large-v3-turbo-ft-v15` comes from run v15. There is also a SepFormer LoRA experiment that was not deployed. Scripts only: no data or weights.
+
 ## Setup
 
 Create a Python environment and install [requirements.txt](requirements.txt). Use PyTorch and torchaudio wheels compatible with your machine. Place model checkpoints under `gate3_audio/pretrained_models/`: Nemotron diarization, the fine-tuned Whisper checkpoint, LFM2.5-350M triage, and optionally YOLO11m-pose for camera steering. SepFormer can download its SpeechBrain checkpoint on first run. The expected paths are defined in [diarize.py](gate3_audio/diarize.py), [transcribe.py](gate3_audio/transcribe.py), [lfm_infer.py](gate3_audio/lfm_infer.py), and [face_target.py](gate3_audio/face_target.py).
