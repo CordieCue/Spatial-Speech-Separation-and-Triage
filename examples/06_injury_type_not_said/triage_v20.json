@@ -1,0 +1,13 @@
+{
+ "model": "lfm2.5-350m-triage-v20 (step 2250), re-run on transcript.txt",
+ "input_transcript": "I can't move my leg my left leg it's injured please help",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "LegLeft"
+  ],
+  "injury_types": [
+   "Closed"
+  ]
+ }
+}

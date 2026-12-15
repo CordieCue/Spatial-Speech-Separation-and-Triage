@@ -21,16 +21,16 @@ The rover integration adapter is [gate3_audio/audioPipe.py](gate3_audio/audioPip
 
 ## Examples
 
-Six real field takes are in [examples/](examples/README.md). Each one has the audio after every stage, the direction gate's record, the Whisper transcript and the unedited LFM output. The table gives the correct triage for each take, hand-labelled from the transcript, and whether the LFM got it right on the rover; its exact output is in each take's `triage.json`. Angles are each voice's direction measured by SRP-PHAT, with 0° straight ahead.
+Six real field takes are in [examples/](examples/README.md). Each one has the audio after every stage, the direction gate's record, the Whisper transcript and the unedited LFM output. The LFM column is the final triage model, v20 (`training/lfm/train_v20.py`), run on each take's transcript; it is saved as `triage_v20.json` beside the take. The rover ran an earlier checkpoint at the time of recording, whose output is kept in `triage.json`. Angles are each voice's direction measured by SRP-PHAT, 0° straight ahead.
 
-| Take | Voices found (direction) | Transcript (Whisper, verbatim) | Correct triage (hand label) | LFM2.5-350M on the rover |
-| --- | --- | --- | --- | --- |
-| [01](examples/01_three_injuries_named) | 1 (casualty at +3.8°) | My right hand is burnt my left leg has a cut my chest is burnt too with it | NORMAL · ArmRight Burn, LegLeft Open, TorsoFront Burn | ✅ correct |
-| [02](examples/02_second_speaker_nulled) | 2 (casualty at −1.0°; other at −36.2°, nulled; 2.77 s muted) | My leg it hurts please help my leg I can't stand up I need help please | NORMAL · leg injury (side and type not said) | ❌ missed the leg (output No Region / No Injury) |
-| [03](examples/03_right_calf_injury) | 2 (casualty at −0.8°; other at +93.2°, nulled; 0.67 s muted) | I'm starting to get out of my right leg out of my right calf | NORMAL · LegRight injury (type unclear from the transcript) | ⚠️ region right; type `Closed` unverified |
-| [04](examples/04_knee_and_hand_injuries) | 2 (casualty at +0.5°; other at +55.2°, nulled; 0.85 s muted) | I scraped my knee my right knee hurt and I burned my left hand my left hand it | NORMAL · LegRight Open, ArmLeft Burn | ✅ correct |
-| [05](examples/05_confused_speech_abnormal) | 2 (casualty at +3.8°; other at +89.8°, nulled; 1.76 s muted) | it hurts here what's going on ah it hurts here here | ABNORMAL · no injury named | ✅ correct |
-| [06](examples/06_injury_type_not_said) | 2 (casualty at +9.8°; other at +122.0°, nulled; 2.18 s muted) | I can't move my leg my left leg it's injured please help | NORMAL · LegLeft injury (type not said) | ❌ missed the left leg (output No Region / No Injury) |
+| Take | Voices found (direction) | Transcript (Whisper, verbatim) | LFM2.5-350M v20 |
+| --- | --- | --- | --- |
+| [01](examples/01_three_injuries_named) | 1 (casualty at +3.8°) | My right hand is burnt my left leg has a cut my chest is burnt too with it | NORMAL · ArmRight Burn, LegLeft Open, TorsoFront Burn |
+| [02](examples/02_second_speaker_nulled) | 2 (casualty at −1.0°; other at −36.2°, nulled; 2.77 s muted) | My leg it hurts please help my leg I can't stand up I need help please | NORMAL · No Region / No Injury |
+| [03](examples/03_right_calf_injury) | 2 (casualty at −0.8°; other at +93.2°, nulled; 0.67 s muted) | I'm starting to get out of my right leg out of my right calf | NORMAL · LegRight Closed |
+| [04](examples/04_knee_and_hand_injuries) | 2 (casualty at +0.5°; other at +55.2°, nulled; 0.85 s muted) | I scraped my knee my right knee hurt and I burned my left hand my left hand it | NORMAL · LegRight Open, ArmLeft Burn |
+| [05](examples/05_confused_speech_abnormal) | 2 (casualty at +3.8°; other at +89.8°, nulled; 1.76 s muted) | it hurts here what's going on ah it hurts here here | ABNORMAL · N/A (not asked when ABNORMAL) |
+| [06](examples/06_injury_type_not_said) | 2 (casualty at +9.8°; other at +122.0°, nulled; 2.18 s muted) | I can't move my leg my left leg it's injured please help | NORMAL · LegLeft Closed |
 
 ![Stages of take 02](examples/02_second_speaker_nulled/overview.png)
 

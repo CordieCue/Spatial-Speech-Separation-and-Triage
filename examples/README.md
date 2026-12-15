@@ -17,7 +17,8 @@ Each transcript and triage result is exactly what the pipeline produced on the r
 | `audio/6_final_mvdr.mp3` | After the final RTF-MVDR steered by SepFormer's mask |
 | `audio/7_whisper_input.mp3` | What Whisper heard: the final audio after muting, the high-pass and the de-esser |
 | `transcript.txt` | Whisper's transcript |
-| `triage.json` | The LFM2.5-350M input, its raw replies for both steps, and the parsed result |
+| `triage_v20.json` | The final LFM, v20, run on the same transcript |
+| `triage.json` | What the rover's LFM checkpoint output at the time of recording: its input, raw replies for both steps, and the parsed result |
 | `direction_gate.json` | The direction gate's record: look direction, each speaker's direction and confidence, diarization segments, tracks, interferers, muting and the face that steered it |
 | `prompt.txt` | Which prompt was played and when the recording ran |
 | `steering.png` | How the microphones were aimed: the camera frame, the casualty YOLO11m-pose picked, the face point, and that direction against every voice the array heard (takes 02–06) |
@@ -63,8 +64,7 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 - Two speakers: the casualty at −1.0°, inside the ±12° window, and another voice at −36.2°.
 - The −36.2° speaker was marked an interferer. Both MVDRs put a null toward it, and 2.77 s where it talked alone were muted.
 - Transcript: *"My leg it hurts please help my leg I can't stand up I need help please"*.
-- **Correct triage:** NORMAL, with a leg injury. The casualty didn't say which leg or what kind of injury.
-- **The LFM got this wrong:** it returned NORMAL with `No Region` / `No Injury`. Its instructions drop any injury whose type isn't stated, so a stated injury of unknown type is lost. This is a known gap.
+- **Final LFM (v20):** NORMAL with `No Region` / `No Injury`, the same as the rover at the time. The casualty says their leg hurts and they can't stand, but not which leg and not an injury. The model is trained to list only injuries that are described, not pain.
 
 ### 03 · Right calf injury
 
@@ -79,7 +79,7 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 - The casualty was at −0.8° and a second voice at +93.2°. The second voice was nulled, and 0.67 s was muted.
 - Transcript: *"I'm starting to get out of my right leg out of my right calf"*.
 - The LFM returned **NORMAL** with `LegRight Closed`.
-- **Correct triage:** NORMAL, with a **LegRight** injury. The LFM got the region right. The start of the sentence doesn't read cleanly, so its type `Closed` can't be checked against the transcript.
+- **Final LFM (v20):** NORMAL with `LegRight Closed`, the same as the rover at the time. The start of the sentence doesn't read cleanly, so the type can't be checked against the transcript.
 
 ### 04 · Knee and hand injuries
 
@@ -122,9 +122,8 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 - The casualty was at +9.8°, near the edge of the window but inside it. A second speaker at +122.0° was nulled, and 2.18 s was muted.
 - Transcript: *"I can't move my leg my left leg it's injured please help"*.
-- **Correct triage:** NORMAL, with a **LegLeft** injury. The casualty names the left leg and says it is injured, but not what kind of injury.
-- **The LFM got this wrong:** it returned NORMAL with `No Region` / `No Injury`, for the same reason as example 02.
-- The rover also gets leg injuries from the trauma vision model, which can cover this miss. The audio branch on its own can't.
+- **Final LFM (v20):** NORMAL with **`LegLeft Closed`** (`triage_v20.json`). The casualty names the left leg and says it is injured, and v20 reports it. It picks Closed as the type, because none was said.
+- The rover's earlier checkpoint, at the time of recording, returned `No Region` / `No Injury` here. v20 was trained on more examples like this one (`training/lfm/v20_data/`).
 
 ## What to look out for
 

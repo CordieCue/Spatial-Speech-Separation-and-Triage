@@ -1,0 +1,17 @@
+{
+ "model": "lfm2.5-350m-triage-v20 (step 2250), re-run on transcript.txt",
+ "input_transcript": "My right hand is burnt my left leg has a cut my chest is burnt too with it",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "ArmRight",
+   "LegLeft",
+   "TorsoFront"
+  ],
+  "injury_types": [
+   "Burn",
+   "Open",
+   "Burn"
+  ]
+ }
+}

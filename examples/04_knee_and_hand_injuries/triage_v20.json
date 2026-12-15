@@ -1,0 +1,15 @@
+{
+ "model": "lfm2.5-350m-triage-v20 (step 2250), re-run on transcript.txt",
+ "input_transcript": "I scraped my knee my right knee hurt and I burned my left hand my left hand it",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "LegRight",
+   "ArmLeft"
+  ],
+  "injury_types": [
+   "Open",
+   "Burn"
+  ]
+ }
+}

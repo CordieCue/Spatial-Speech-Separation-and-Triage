@@ -1,0 +1,13 @@
+{
+ "model": "lfm2.5-350m-triage-v20 (step 2250), re-run on transcript.txt",
+ "input_transcript": "My leg it hurts please help my leg I can't stand up I need help please",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "No Region"
+  ],
+  "injury_types": [
+   "No Injury"
+  ]
+ }
+}
