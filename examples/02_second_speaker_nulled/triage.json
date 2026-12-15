@@ -1,0 +1,24 @@
+{
+ "input_transcript": "My leg it hurts please help my leg I can't stand up I need help please",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "No Region"
+  ],
+  "injury_types": [
+   "No Injury"
+  ]
+ },
+ "steps": [
+  {
+   "step": "verbal alertness",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"My leg it hurts please help my leg I can't stand up I need help please\"",
+   "raw_reply": "{\"verbal_alertness\": \"NORMAL\"}"
+  },
+  {
+   "step": "injuries",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"My leg it hurts please help my leg I can't stand up I need help please\"",
+   "raw_reply": "{\"injury_regions\": [\"No Region\"], \"injury_types\": [\"No Injury\"]}"
+  }
+ ]
+}

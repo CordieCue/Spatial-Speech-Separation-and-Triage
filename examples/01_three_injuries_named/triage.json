@@ -1,0 +1,28 @@
+{
+ "input_transcript": "My right hand is burnt my left leg has a cut my chest is burnt too with it",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "ArmRight",
+   "LegLeft",
+   "TorsoFront"
+  ],
+  "injury_types": [
+   "Burn",
+   "Open",
+   "Burn"
+  ]
+ },
+ "steps": [
+  {
+   "step": "verbal alertness",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"My right hand is burnt my left leg has a cut my chest is burnt too with it\"",
+   "raw_reply": "{\"verbal_alertness\": \"NORMAL\"}"
+  },
+  {
+   "step": "injuries",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"My right hand is burnt my left leg has a cut my chest is burnt too with it\"",
+   "raw_reply": "{\"injury_regions\": [\"ArmRight\", \"LegLeft\", \"TorsoFront\"], \"injury_types\": [\"Burn\", \"Open\", \"Burn\"]}"
+  }
+ ]
+}

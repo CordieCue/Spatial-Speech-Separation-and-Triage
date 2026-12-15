@@ -1,0 +1,24 @@
+{
+ "input_transcript": "I'm starting to get out of my right leg out of my right calf",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "LegRight"
+  ],
+  "injury_types": [
+   "Closed"
+  ]
+ },
+ "steps": [
+  {
+   "step": "verbal alertness",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"I'm starting to get out of my right leg out of my right calf\"",
+   "raw_reply": "{\"verbal_alertness\": \"NORMAL\"}"
+  },
+  {
+   "step": "injuries",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"I'm starting to get out of my right leg out of my right calf\"",
+   "raw_reply": "{\"injury_regions\": [\"LegRight\"], \"injury_types\": [\"Closed\"]}"
+  }
+ ]
+}

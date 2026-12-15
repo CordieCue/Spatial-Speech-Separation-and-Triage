@@ -72,6 +72,49 @@ def upright():
     """This run's UPRIGHT: teleops' --cw90 sets TELEOPS_UPRIGHT (its camera frames turned 90 deg cw), else UPRIGHT."""
     import os
     return os.environ.get("TELEOPS_UPRIGHT") or UPRIGHT
+
+
+# teleops 2026-11-09: the cameras a face can be seen with. "fcb" = the numbers above (its lens at the array's centre);
+# "c920" = rover2's backup camera (a Logitech C920, teleops frame_sources BACKUP_*), used when the FCB gives no frames.
+# Each: raw = its raw frame size; K = fx fy cx cy and dist = k1 k2 p1 p2 k3 at that size; rotate = how its raw frame is
+# turned to the upright picture (None: upright(), the FCB's); at = where its lens is from the array's centre, m (x
+# right, y up, z forward), its axes parallel to the array's. The face's ray starts there: the target is TARGET_DIST
+# along it from the lens.
+CAMERAS = {
+    "fcb": dict(raw=(RAW_W, RAW_H), K=(FX, FY, CX, CY), dist=DISTORTION, rotate=None, at=(0.0, 0.0, 0.0)),
+    "c920": dict(raw=(1920, 1080),
+                 K=(1410.5641, 1410.4928, 935.8206, 569.0254),     # calibrated 2026-11-09 (checkerboard, 20 views,
+                 dist=(0.040337, -0.208416, -0.000314, 0.000548, 0.187540),   # 0.18 px), rover2's C920
+                 rotate="none",                                    # mounted upright
+                 at=(0.0, 0.065, 0.035)),                          # rover2: 6.5 cm above, 3.5 cm in front of the
+}                                                                  # ring's centre (the user's tape, 2026-11-09)
+
+
+def camera(name=None):
+    """A camera's numbers (CAMERAS); None / "fcb" -> the FCB's."""
+    if name in (None, "fcb"):
+        return CAMERAS["fcb"]
+    if name not in CAMERAS:
+        raise ValueError(f"camera {name!r}: one of {', '.join(CAMERAS)}")
+    return CAMERAS[name]
+
+
+def camera_turn(name=None):
+    """How a camera's raw frame is turned to the upright picture (the FCB: upright())."""
+    r = camera(name)["rotate"]
+    return upright() if r is None else r
+
+
+def upright_size(name=None):
+    """A camera's upright picture size (w, h) at full size."""
+    w, h = camera(name)["raw"]
+    return (h, w) if camera_turn(name) in ("cw90", "ccw90") else (w, h)
+
+
+def target_point(unit, name=None):
+    """The steering point (m, the array's axes): TARGET_DIST along the face's ray from the camera's lens."""
+    ox, oy, oz = camera(name)["at"]
+    return [ox + float(unit[0]) * TARGET_DIST, oy + float(unit[1]) * TARGET_DIST, oz + float(unit[2]) * TARGET_DIST]
 BOTTOM_WEIGHT = 2.0             # the casualty score: BOTTOM_WEIGHT * box bottom (share of the frame height: lower in
 WIDTH_WEIGHT = 1.0              # the picture = nearer, whatever the posture) + WIDTH_WEIGHT * box width (share of the
                                 # frame width) - distance of the face from the centre (share of the half-diagonal).
@@ -173,7 +216,7 @@ def grab_frame(source="camera", rotate=None):
 
 # -- pixel -> direction -------------------------------------------------------------------
 
-def ray(u, v, frame_wh, rotate=None):
+def ray(u, v, frame_wh, rotate=None, cam=None):
     """A pixel of the upright frame (w x h, any scale) -> a unit vector in the array's axes.
 
     The pixel goes back to the intrinsics' raw 1920 x 1080 frame (the upright picture is
@@ -181,9 +224,14 @@ def ray(u, v, frame_wh, rotate=None):
     is undistorted to the sensor's normalised axes (x along the raw image's rows, y along its
     columns, z forward), and those axes are turned into the upright picture's (x right,
     y down) and then the array's (x right, y up).
+    cam (teleops 2026-11-09): the camera the frame is from (CAMERAS; None = the FCB): its own lens and turn.
     """
     import cv2
-    rotate = upright() if rotate is None else rotate
+    c = camera(cam)
+    if rotate is None:
+        rotate = camera_turn(cam)
+    RAW_W, RAW_H = c["raw"]                                         # (the FCB's: the module's own numbers)
+    FX, FY, CX, CY = c["K"]
     w, h = frame_wh
     raw_wh = (RAW_H, RAW_W) if rotate in ("cw90", "ccw90") else (RAW_W, RAW_H)
     u, v = u * raw_wh[0] / w, v * raw_wh[1] / h                     # to the intrinsics' scale
@@ -196,7 +244,7 @@ def ray(u, v, frame_wh, rotate=None):
     else:
         ur, vr = u, v
     K = np.array([[FX, 0.0, CX], [0.0, FY, CY], [0.0, 0.0, 1.0]])
-    n = cv2.undistortPoints(np.array([[[ur, vr]]], float), K, np.array(DISTORTION)).reshape(2)
+    n = cv2.undistortPoints(np.array([[[ur, vr]]], float), K, np.array(c["dist"])).reshape(2)
     xs, ys = float(n[0]), float(n[1])                               # the sensor's optical axes
     x_right, y_down = {"cw90": (-ys, xs), "ccw90": (ys, -xs), "180": (-xs, -ys), "none": (xs, ys)}[rotate]
     d = np.array([x_right, -y_down, 1.0])
@@ -336,7 +384,8 @@ def describe(res):
     pr = res["person"]
     others = "; ".join(f"bottom {o['bottom']:.2f} width {o['width']:.2f} centre {o['centre_dist']:.2f} score {o['score']:+.2f}"
                        for o in res.get("others", []))
-    return (f"casualty face at pixel ({u:.0f}, {v:.0f}) of {w}x{h} ({how}) -> azimuth {res['azimuth_deg']:+.1f} deg, "
+    cam = f", backup camera {res['camera'].upper()}" if res.get("camera") else ""     # (teleops 2026-11-09)
+    return (f"casualty face at pixel ({u:.0f}, {v:.0f}) of {w}x{h} ({how}{cam}) -> azimuth {res['azimuth_deg']:+.1f} deg, "
             f"elevation {res['elevation_deg']:+.1f} deg; target ({x:+.2f}, {y:+.2f}, {z:+.2f}) m at {TARGET_DIST:g} m "
             f"[{res['people']} person(s); chosen: bottom {pr['bottom']:.2f} width {pr['width']:.2f} centre {pr['centre_dist']:.2f} "
             f"score {pr['score']:+.2f}"

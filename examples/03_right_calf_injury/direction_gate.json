@@ -1,0 +1,274 @@
+{
+ "active": true,
+ "verdict": "main",
+ "main_speaker": 0,
+ "target": [
+  -0.028,
+  0.055,
+  2.075
+ ],
+ "look": {
+  "azimuth": -0.77,
+  "elevation": 1.52
+ },
+ "window_deg": 12.0,
+ "muted_s": 0.67,
+ "rescued": false,
+ "num_speakers": 2,
+ "speech_s": [
+  5.81,
+  2.66
+ ],
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.43,
+   "speaker": 0
+  },
+  {
+   "start": 1.52,
+   "end": 2.62,
+   "speaker": 1
+  },
+  {
+   "start": 4.05,
+   "end": 4.98,
+   "speaker": 0
+  },
+  {
+   "start": 5.8,
+   "end": 7.36,
+   "speaker": 1
+  },
+  {
+   "start": 6.93,
+   "end": 7.27,
+   "speaker": 0
+  },
+  {
+   "start": 8.34,
+   "end": 8.77,
+   "speaker": 0
+  },
+  {
+   "start": 9.06,
+   "end": 9.74,
+   "speaker": 0
+  }
+ ],
+ "directions": [
+  {
+   "speaker": 0,
+   "azimuth": -0.8,
+   "elevation": -3.2,
+   "confidence": 0.58,
+   "frames": 274,
+   "overlapped": false,
+   "azimuth_plain": -0.5,
+   "elevation_plain": -3.5,
+   "confidence_plain": 0.59,
+   "disputed": false
+  },
+  {
+   "speaker": 1,
+   "azimuth": 93.2,
+   "elevation": 3.5,
+   "confidence": 0.7,
+   "frames": 76,
+   "overlapped": false,
+   "azimuth_plain": 91.5,
+   "elevation_plain": 3.8,
+   "confidence_plain": 0.62,
+   "disputed": false
+  }
+ ],
+ "tracks": [
+  {
+   "azimuth": 92.5,
+   "elevation": 1.3,
+   "strength": 0.61,
+   "active_s": 4.96,
+   "segments": [
+    [
+     1.6,
+     4.8
+    ],
+    [
+     5.92,
+     7.36
+    ],
+    [
+     7.84,
+     8.16
+    ]
+   ],
+   "dominant_s": 4.48,
+   "in_window": false,
+   "near_axis": false,
+   "frames_alone_s": 1.71
+  },
+  {
+   "azimuth": -0.3,
+   "elevation": -2.6,
+   "strength": 0.49,
+   "active_s": 3.52,
+   "segments": [
+    [
+     0.0,
+     0.32
+    ],
+    [
+     0.48,
+     0.64
+    ],
+    [
+     0.8,
+     1.76
+    ],
+    [
+     2.4,
+     3.36
+    ],
+    [
+     4.16,
+     4.48
+    ],
+    [
+     7.84,
+     8.16
+    ],
+    [
+     9.12,
+     9.6
+    ]
+   ],
+   "dominant_s": 2.08,
+   "in_window": true,
+   "near_axis": false
+  }
+ ],
+ "interferers": [
+  1
+ ],
+ "tracked_interferers": [
+  0
+ ],
+ "geometric_nulls": [],
+ "interferer_s": 1.83,
+ "interferer_null": true,
+ "beam": {
+  "num_speakers": 1,
+  "speech_s": [
+   5.83
+  ],
+  "segments": [
+   {
+    "start": 0.0,
+    "end": 3.46,
+    "speaker": 0
+   },
+   {
+    "start": 3.94,
+    "end": 4.63,
+    "speaker": 0
+   },
+   {
+    "start": 6.32,
+    "end": 6.34,
+    "speaker": 0
+   },
+   {
+    "start": 6.4,
+    "end": 7.17,
+    "speaker": 0
+   },
+   {
+    "start": 9.08,
+    "end": 9.97,
+    "speaker": 0
+   }
+  ],
+  "directions": [
+   {
+    "speaker": 0,
+    "azimuth": -0.5,
+    "elevation": -3.5,
+    "confidence": 0.62,
+    "frames": 364,
+    "overlapped": false,
+    "azimuth_plain": -0.8,
+    "elevation_plain": -3.5,
+    "confidence_plain": 0.59,
+    "disputed": false
+   }
+  ],
+  "main_speaker": 0
+ },
+ "muting_tracks": [],
+ "track_muted_s": 0.0,
+ "target_from": "at the face in its own frame (backup camera C920), pixel (912, 495) of 1920x1080",
+ "face_xy": [
+  870,
+  462
+ ],
+ "mics_orientation": [
+  "ring21"
+ ],
+ "located": {
+  "ok": true,
+  "source": "the take's own camera frame (teleops' shared camera, at the recording start)",
+  "target": [
+   -0.028,
+   0.055,
+   2.075
+  ],
+  "frame": [
+   1920,
+   1080
+  ],
+  "people": 2,
+  "others": [
+   {
+    "box": [
+     1711.9,
+     207.1,
+     1898.4,
+     560.4
+    ],
+    "centre_dist": 0.721,
+    "bottom": 0.519,
+    "width": 0.097,
+    "score": 0.414,
+    "conf": 0.922
+   }
+  ],
+  "pixel": [
+   912.5,
+   494.9
+  ],
+  "face_from": "keypoints",
+  "face_keypoints": [
+   "nose",
+   "right_eye",
+   "right_ear"
+  ],
+  "azimuth_deg": -0.8,
+  "elevation_deg": 1.5,
+  "camera": "c920",
+  "time_s": 0.09,
+  "person": {
+   "box": [
+    751.2,
+    415.1,
+    1228.0,
+    782.9
+   ],
+   "conf": 0.93,
+   "n_keypoints": 15,
+   "centre_dist": 0.069,
+   "bottom": 0.725,
+   "width": 0.248,
+   "score": 1.629
+  }
+ }
+}

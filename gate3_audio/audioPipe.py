@@ -118,9 +118,10 @@ def _load_models():
     return Sepformer(), Whisper(WHISPER, initial_prompt=QUESTION), Triage(), Diarizer(), finder
 
 
-def _own_face(frame, finder, out_dir):
+def _own_face(frame, finder, out_dir, cam=None):
     """The casualty's face in the take's own frame (as face_target.locate, on a frame already in hand) -> the face
-    search dict (face_target's format); frame.jpg, face.jpg (marked) and face.json are written to out_dir."""
+    search dict (face_target's format); frame.jpg, face.jpg (marked) and face.json are written to out_dir.
+    cam (teleops 2026-11-09): the camera the frame is from (face_target.CAMERAS; None = the FCB)."""
     t0 = time.time()
     res = dict(ok=False, source="the take's own camera frame (teleops' shared camera, at the recording start)",
                target=None)
@@ -137,49 +138,73 @@ def _own_face(frame, finder, out_dir):
     res["person"] = {k: person[k] for k in ("box", "conf", "n_keypoints", "centre_dist", "bottom", "width", "score",
                                             "keypoints")}
     res.update(pixel=person["face_px"], face_from=person["face_from"], face_keypoints=person["face_keypoints"])
-    unit = face_target.ray(*person["face_px"], (w, h))
-    az, el = face_target.direction_of(unit)
-    res.update(ok=True, target=[round(float(c * face_target.TARGET_DIST), 3) for c in unit],
-               azimuth_deg=round(az, 1), elevation_deg=round(el, 1))
+    if cam in (None, "fcb"):
+        unit = face_target.ray(*person["face_px"], (w, h))
+        az, el = face_target.direction_of(unit)
+        res.update(ok=True, target=[round(float(c * face_target.TARGET_DIST), 3) for c in unit],
+                   azimuth_deg=round(az, 1), elevation_deg=round(el, 1))
+    else:                                       # (teleops 2026-11-09) another camera: its lens, the ray from its place
+        unit = face_target.ray(*person["face_px"], (w, h), cam=cam)
+        point = face_target.target_point(unit, cam)
+        az, el = face_target.direction_of(point)
+        res.update(ok=True, target=[round(c, 3) for c in point], azimuth_deg=round(az, 1),
+                   elevation_deg=round(el, 1), camera=cam)
     return face_target._finish(res, out_dir, frame, people, t0)
 
 
-def _upright(w, h):
+def _upright(w, h, cam=None):
     """Is a w x h camera frame the way face_target expects it (UPRIGHT: landscape for "none", portrait for cw90 / ccw90)?
     A frame turned the other way (teleops' frame_sources.CAMERA_ROTATE not matching the camera's mount) would put the face
-    in a wrong direction, so the steering does not use it."""
-    return (h > w) == (face_target.upright() in ("cw90", "ccw90"))
+    in a wrong direction, so the steering does not use it. cam (teleops 2026-11-09): that camera's own turn."""
+    return (h > w) == (face_target.camera_turn(cam) in ("cw90", "ccw90"))
 
 
 def _target(target, face_xy, frame=None, finder=None, out_dir=None):
-    """-> ((x, y, z) m in the array's axes, where it came from, the own frame's face search dict or None)."""
+    """-> ((x, y, z) m in the array's axes, where it came from, the own frame's face search dict or None).
+    teleops 2026-11-09: a frame / face pixel from rover2's backup camera says so (.camera, teleops' CameraFrame /
+    CameraXY): its own lens and place are used (face_target.CAMERAS); the FCB's go as before."""
     if target is not None:
         return check_target(target), "at the given target", None
     located = None
-    if frame is not None and not _upright(frame.shape[1], frame.shape[0]):
+    cam = getattr(frame, "camera", None)        # (None: the FCB)
+    if frame is not None and cam is not None:
+        import numpy as np
+        frame = np.asarray(frame)               # the plain frame (the same memory)
+    seen = f" (backup camera {cam.upper()})" if cam else ""
+    if frame is not None and not _upright(frame.shape[1], frame.shape[0], cam):
         h, w = frame.shape[:2]
         reason = (f"the camera frame is {w}x{h}, sideways for this camera mount (teleops' frame_sources.CAMERA_ROTATE "
-                  f"vs face_target.UPRIGHT {face_target.upright()!r})")
+                  f"vs face_target.UPRIGHT {face_target.camera_turn(cam)!r}){seen}")
         print(f"[audio] !! {reason} - no face steering", flush=True)
         return tuple(pipeline.DEFAULT_TARGET), "straight ahead (camera frame sideways)", dict(ok=False, reason=reason)
     if frame is not None and finder is not None:
         try:
-            located = _own_face(frame, finder, out_dir)
+            located = _own_face(frame, finder, out_dir, cam)
         except Exception as e:
             located = dict(ok=False, reason=f"face search failed: {e!r}")
         if located.get("ok"):
             u, v = located["pixel"]
             w, h = located["frame"]
             return (tuple(float(c) for c in located["target"]),
-                    f"at the face in its own frame, pixel ({u:.0f}, {v:.0f}) of {w}x{h}", located)
+                    f"at the face in its own frame{seen}, pixel ({u:.0f}, {v:.0f}) of {w}x{h}", located)
     if face_xy is not None:
+        fcam = getattr(face_xy, "camera", None)  # (None: the FCB)
         u, v = (float(c) for c in face_xy)
-        w, h = (frame.shape[1], frame.shape[0]) if frame is not None else FACE_FRAME_WH
+        if fcam == cam:                         # the face pixel is in this frame's camera (the FCB's: as before)
+            w, h = (frame.shape[1], frame.shape[0]) if frame is not None else (
+                FACE_FRAME_WH if fcam is None else face_target.upright_size(fcam))
+        else:                                   # (a camera switch between the face check and the take's frame)
+            w, h = FACE_FRAME_WH if fcam is None else face_target.upright_size(fcam)
         if 0 <= u < w and 0 <= v < h:
-            unit = face_target.ray(u, v, (w, h))
             why = f" ({located.get('reason')})" if located else ""
-            return (tuple(float(c) * face_target.TARGET_DIST for c in unit),
-                    f"at teleops' face check, pixel ({u:.0f}, {v:.0f}) of {w}x{h}{why}", located)
+            if fcam is None:
+                unit = face_target.ray(u, v, (w, h))
+                return (tuple(float(c) * face_target.TARGET_DIST for c in unit),
+                        f"at teleops' face check, pixel ({u:.0f}, {v:.0f}) of {w}x{h}{why}", located)
+            unit = face_target.ray(u, v, (w, h), cam=fcam)
+            return (tuple(face_target.target_point(unit, fcam)),
+                    f"at teleops' face check (backup camera {fcam.upper()}), pixel ({u:.0f}, {v:.0f}) of {w}x{h}{why}",
+                    located)
     return tuple(pipeline.DEFAULT_TARGET), "straight ahead (no face)", located
 
 

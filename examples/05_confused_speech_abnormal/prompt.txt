@@ -1,0 +1,6 @@
+Verbal prompt 2: "Describe your injuries, be specific about locations and tell us as much as you can."
+    20.9 s  the prompt started
+    27.1 s  the prompt ended
+    27.2 s  the recording started (Pico, 8 mics)
+    37.4 s  the recording ended
+  result: ABNORMAL, processed in 12.82 s

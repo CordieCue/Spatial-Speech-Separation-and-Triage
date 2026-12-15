@@ -1,0 +1,6 @@
+Verbal prompt 1: "Describe your injuries, be specific about locations and tell us as much as you can."
+     9.1 s  the prompt started
+     9.1 s  the prompt ended
+     9.1 s  the recording started (Pico, 8 mics)
+    20.0 s  the recording ended
+  result: NORMAL  (the KEPT take), processed in 23.57 s

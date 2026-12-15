@@ -1,0 +1,307 @@
+{
+ "active": true,
+ "verdict": "main",
+ "main_speaker": 0,
+ "target": [
+  0.229,
+  -0.017,
+  2.065
+ ],
+ "look": {
+  "azimuth": 6.33,
+  "elevation": -0.47
+ },
+ "window_deg": 12.0,
+ "muted_s": 2.18,
+ "rescued": false,
+ "num_speakers": 2,
+ "speech_s": [
+  4.8,
+  2.96
+ ],
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.47,
+   "speaker": 0
+  },
+  {
+   "start": 1.49,
+   "end": 1.66,
+   "speaker": 1
+  },
+  {
+   "start": 1.68,
+   "end": 1.72,
+   "speaker": 1
+  },
+  {
+   "start": 2.0,
+   "end": 3.84,
+   "speaker": 0
+  },
+  {
+   "start": 2.16,
+   "end": 2.83,
+   "speaker": 1
+  },
+  {
+   "start": 2.88,
+   "end": 2.99,
+   "speaker": 1
+  },
+  {
+   "start": 4.47,
+   "end": 5.3,
+   "speaker": 0
+  },
+  {
+   "start": 5.95,
+   "end": 6.61,
+   "speaker": 0
+  },
+  {
+   "start": 7.23,
+   "end": 8.58,
+   "speaker": 1
+  },
+  {
+   "start": 9.38,
+   "end": 10.0,
+   "speaker": 1
+  }
+ ],
+ "directions": [
+  {
+   "speaker": 0,
+   "azimuth": 9.8,
+   "elevation": -3.8,
+   "confidence": 0.57,
+   "frames": 251,
+   "overlapped": false,
+   "azimuth_plain": 10.0,
+   "elevation_plain": -4.5,
+   "confidence_plain": 0.59,
+   "disputed": false
+  },
+  {
+   "speaker": 1,
+   "azimuth": 122.0,
+   "elevation": 1.5,
+   "confidence": 0.59,
+   "frames": 137,
+   "overlapped": false,
+   "azimuth_plain": 121.2,
+   "elevation_plain": 2.0,
+   "confidence_plain": 0.54,
+   "disputed": false
+  }
+ ],
+ "tracks": [
+  {
+   "azimuth": 9.2,
+   "elevation": -4.7,
+   "strength": 0.49,
+   "active_s": 4.48,
+   "segments": [
+    [
+     0.0,
+     1.44
+    ],
+    [
+     2.08,
+     3.84
+    ],
+    [
+     4.48,
+     5.12
+    ],
+    [
+     5.92,
+     6.56
+    ]
+   ],
+   "dominant_s": 4.0,
+   "in_window": true,
+   "near_axis": false
+  },
+  {
+   "azimuth": 119.4,
+   "elevation": 2.1,
+   "strength": 0.66,
+   "active_s": 2.72,
+   "segments": [
+    [
+     1.44,
+     2.08
+    ],
+    [
+     2.4,
+     2.56
+    ],
+    [
+     6.56,
+     6.72
+    ],
+    [
+     7.04,
+     8.64
+    ],
+    [
+     8.8,
+     8.96
+    ]
+   ],
+   "dominant_s": 2.56,
+   "in_window": false,
+   "near_axis": false,
+   "frames_alone_s": 2.4
+  },
+  {
+   "azimuth": -158.1,
+   "elevation": -9.9,
+   "strength": 0.44,
+   "active_s": 2.24,
+   "segments": [
+    [
+     0.0,
+     0.32
+    ],
+    [
+     0.48,
+     0.64
+    ],
+    [
+     1.28,
+     1.6
+    ],
+    [
+     3.52,
+     3.68
+    ],
+    [
+     6.08,
+     6.56
+    ],
+    [
+     8.16,
+     8.48
+    ],
+    [
+     9.44,
+     9.92
+    ]
+   ],
+   "dominant_s": 0.64,
+   "in_window": false,
+   "near_axis": false,
+   "frames_alone_s": 0.93
+  }
+ ],
+ "interferers": [
+  1
+ ],
+ "tracked_interferers": [
+  1,
+  2
+ ],
+ "geometric_nulls": [],
+ "interferer_s": 3.02,
+ "interferer_null": true,
+ "beam": {
+  "num_speakers": 1,
+  "speech_s": [
+   4.89
+  ],
+  "segments": [
+   {
+    "start": 0.0,
+    "end": 1.41,
+    "speaker": 0
+   },
+   {
+    "start": 2.06,
+    "end": 3.88,
+    "speaker": 0
+   },
+   {
+    "start": 4.43,
+    "end": 5.33,
+    "speaker": 0
+   },
+   {
+    "start": 5.92,
+    "end": 6.68,
+    "speaker": 0
+   }
+  ],
+  "directions": [
+   {
+    "speaker": 0,
+    "azimuth": 9.8,
+    "elevation": -4.2,
+    "confidence": 0.56,
+    "frames": 305,
+    "overlapped": false,
+    "azimuth_plain": 9.8,
+    "elevation_plain": -4.5,
+    "confidence_plain": 0.53,
+    "disputed": false
+   }
+  ],
+  "main_speaker": 0
+ },
+ "muting_tracks": [],
+ "track_muted_s": 0.0,
+ "target_from": "at the face in its own frame (backup camera C920), pixel (1095, 546) of 1920x1080",
+ "face_xy": [
+  1107,
+  529
+ ],
+ "mics_orientation": [
+  "ring21"
+ ],
+ "located": {
+  "ok": true,
+  "source": "the take's own camera frame (teleops' shared camera, at the recording start)",
+  "target": [
+   0.229,
+   -0.017,
+   2.065
+  ],
+  "frame": [
+   1920,
+   1080
+  ],
+  "people": 1,
+  "others": [],
+  "pixel": [
+   1094.9,
+   545.5
+  ],
+  "face_from": "keypoints",
+  "face_keypoints": [
+   "nose",
+   "right_eye",
+   "right_ear"
+  ],
+  "azimuth_deg": 6.3,
+  "elevation_deg": -0.5,
+  "camera": "c920",
+  "time_s": 0.99,
+  "person": {
+   "box": [
+    967.6,
+    491.3,
+    1269.3,
+    836.2
+   ],
+   "conf": 0.921,
+   "n_keypoints": 15,
+   "centre_dist": 0.1,
+   "bottom": 0.774,
+   "width": 0.157,
+   "score": 1.605
+  }
+ }
+}

@@ -167,3 +167,17 @@ while talking 1 -> 0, WER 9.9 -> 9.6 %), the fallback session the no-prompt one 
   frame and steers straight ahead ("camera frame sideways"); `FACE_FRAME_WH` is landscape (1920, 1080).
 - Teleops container replay of take 040724 (`replay_check.py`): upright frame -> own-frame face -6.8/+2.5, voice -8.2,
   gate OPEN (main); sideways teleops frame -> guard, straight ahead, gate OPEN. Backup `~/mount_backup_20261024.tgz`.
+
+## 2026-11-09: rover2's backup camera (Logitech C920) in the face steering
+teleops' `frame_sources.FcbSource` hands out a C920's frames when the FCB gives no frames or is not connected (the FCB
+again as soon as it delivers). Its lens and place differ from the FCB's, so:
+- `face_target.CAMERAS`: "fcb" = the module's own numbers (unchanged, at the array's centre); "c920" = its calibration
+  (1920 x 1080, fx 1410.5641 fy 1410.4928 cx 935.8206 cy 569.0254, k1 0.040337 k2 -0.208416 p1 -0.000314 p2 0.000548
+  k3 0.187540; checkerboard, 20 views, 0.18 px), mounted upright ("none"), its lens 6.5 cm above and 3.5 cm in front of
+  the ring's centre (the user's tape) -> `at = (0, 0.065, 0.035)` m. `camera()`, `camera_turn()`, `upright_size()`,
+  `target_point()` (TARGET_DIST along the ray from the lens), `ray(..., cam=)`; `describe` names the backup camera.
+- `audioPipe._target` / `_own_face` / `_upright`: a frame / face pixel from the C920 says so (`.camera`, teleops'
+  `CameraFrame` view / `CameraXY` tuple from `utils-audio_thread.frame_now` / `face_xy`): its own lens, turn and
+  place are used and the source text says "(backup camera C920)". Everything without `.camera` (the FCB, files, the
+  standalone CLI) goes exactly as before: checked bit for bit (1215 pixels x turns through `ray`, 7 `_target` cases).
+  A person 2 m straight ahead of the ring seen by the C920 -> 0.00 / 0.00 deg (uncorrected it would be 3.7 deg up).

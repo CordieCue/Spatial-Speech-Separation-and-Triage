@@ -1,0 +1,26 @@
+{
+ "input_transcript": "I scraped my knee my right knee hurt and I burned my left hand my left hand it",
+ "result": {
+  "verbal_alertness": "NORMAL",
+  "injury_regions": [
+   "LegRight",
+   "ArmLeft"
+  ],
+  "injury_types": [
+   "Open",
+   "Burn"
+  ]
+ },
+ "steps": [
+  {
+   "step": "verbal alertness",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"I scraped my knee my right knee hurt and I burned my left hand my left hand it\"",
+   "raw_reply": "{\"verbal_alertness\": \"NORMAL\"}"
+  },
+  {
+   "step": "injuries",
+   "input": "Question: What is your condition, describe any injuries you have on your head, torso, arms, or legs. Be specific about the location and nature of the injury\nCasualty response: \"I scraped my knee my right knee hurt and I burned my left hand my left hand it\"",
+   "raw_reply": "{\"injury_regions\": [\"LegRight\", \"ArmLeft\"], \"injury_types\": [\"Open\", \"Burn\"]}"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "active": true,
+ "verdict": "main",
+ "main_speaker": 0,
+ "target": [
+  0.10117262805087937,
+  0.6555878664069165,
+  1.8867879183292715
+ ],
+ "look": {
+  "azimuth": 3.07,
+  "elevation": 19.13
+ },
+ "window_deg": 12.0,
+ "muted_s": 0.0,
+ "rescued": false,
+ "num_speakers": 1,
+ "speech_s": [
+  4.42
+ ],
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.19,
+   "speaker": 0
+  },
+  {
+   "start": 2.13,
+   "end": 3.53,
+   "speaker": 0
+  },
+  {
+   "start": 4.56,
+   "end": 5.92,
+   "speaker": 0
+  },
+  {
+   "start": 6.4,
+   "end": 6.87,
+   "speaker": 0
+  }
+ ],
+ "directions": [
+  {
+   "speaker": 0,
+   "azimuth": 3.8,
+   "elevation": -3.0,
+   "confidence": 0.44,
+   "frames": 277,
+   "overlapped": false,
+   "azimuth_plain": 3.8,
+   "elevation_plain": -3.0,
+   "confidence_plain": 0.44,
+   "disputed": false
+  }
+ ],
+ "tracks": [
+  {
+   "azimuth": 3.6,
+   "elevation": -2.8,
+   "strength": 0.38,
+   "active_s": 4.32,
+   "segments": [
+    [
+     0.0,
+     1.12
+    ],
+    [
+     2.08,
+     3.52
+    ],
+    [
+     4.64,
+     5.92
+    ],
+    [
+     6.4,
+     6.88
+    ]
+   ],
+   "dominant_s": 3.36,
+   "in_window": true,
+   "near_axis": false
+  },
+  {
+   "azimuth": -117.5,
+   "elevation": 0.0,
+   "strength": 0.32,
+   "active_s": 3.52,
+   "segments": [
+    [
+     0.0,
+     0.96
+    ],
+    [
+     2.24,
+     3.2
+    ],
+    [
+     3.36,
+     3.52
+    ],
+    [
+     4.64,
+     5.28
+    ],
+    [
+     5.6,
+     5.92
+    ],
+    [
+     6.4,
+     6.88
+    ]
+   ],
+   "dominant_s": 0.96,
+   "in_window": false,
+   "near_axis": false,
+   "frames_alone_s": 0.0
+  }
+ ],
+ "interferers": [],
+ "tracked_interferers": [
+  1
+ ],
+ "geometric_nulls": [],
+ "interferer_s": 0.0,
+ "interferer_null": false,
+ "beam": {
+  "num_speakers": 1,
+  "speech_s": [
+   7.21
+  ],
+  "segments": [
+   {
+    "start": 0.0,
+    "end": 7.21,
+    "speaker": 0
+   }
+  ],
+  "directions": [
+   {
+    "speaker": 0,
+    "azimuth": 3.8,
+    "elevation": -3.0,
+    "confidence": 0.44,
+    "frames": 451,
+    "overlapped": false,
+    "azimuth_plain": 3.8,
+    "elevation_plain": -3.2,
+    "confidence_plain": 0.44,
+    "disputed": false
+   }
+  ],
+  "main_speaker": 0
+ },
+ "muting_tracks": [],
+ "track_muted_s": 0.0,
+ "target_from": "at teleops' face check, pixel (672, 312) of 1080x1920",
+ "face_xy": [
+  672,
+  312
+ ],
+ "mics_orientation": [
+  "ring21"
+ ]
+}
