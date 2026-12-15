@@ -44,7 +44,7 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 ![](01_three_injuries_named/overview.png)
 
-- One speaker, at +4°, with the face at +3°, so the gate opened as `main` and nothing was muted.
+- One speaker, at +3.8°, with the face at +3.1°, so the gate opened as `main` and nothing was muted.
 - This take was steered by the rover's earlier face check: one pixel, (672, 312), in an upright 1080×1920 frame. No camera frame was saved, so there is no steering image.
 - Transcript: *"My right hand is burnt my left leg has a cut my chest is burnt too with it"*.
 - The LFM returned **NORMAL** with `ArmRight Burn`, `LegLeft Open` and `TorsoFront Burn`. Each named injury maps to the right region and type: a hand goes to the arm region, and a cut is an open wound.
@@ -54,14 +54,14 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 ![](02_second_speaker_nulled/overview.png)
 
-<details><summary>Steering: voice at -1°, from a face at −3.3° in the FCB frame</summary>
+<details><summary>Steering: voice at −1.0°, from a face at −3.3° in the FCB frame</summary>
 
 ![](02_second_speaker_nulled/steering.png)
 
 </details>
 
-- Two speakers: the casualty at −1°, inside the ±12° window, and another voice at −36°.
-- The −36° speaker was marked an interferer. Both MVDRs put a null toward it, and 2.8 s where it talked alone were muted.
+- Two speakers: the casualty at −1.0°, inside the ±12° window, and another voice at −36.2°.
+- The −36.2° speaker was marked an interferer. Both MVDRs put a null toward it, and 2.77 s where it talked alone were muted.
 - Transcript: *"My leg it hurts please help my leg I can't stand up I need help please"*.
 - The LFM returned **NORMAL** with no injury listed. This follows its instructions: it leaves out a region when the type of injury is unknown ("only hurting"). The casualty never said what kind of injury it was, or which leg.
 
@@ -69,13 +69,13 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 ![](03_right_calf_injury/overview.png)
 
-<details><summary>Steering: voice at −1°, from a face at −0.8° in the backup C920 frame</summary>
+<details><summary>Steering: voice at −0.8°, from a face at −0.8° in the backup C920 frame</summary>
 
 ![](03_right_calf_injury/steering.png)
 
 </details>
 
-- The casualty was at −1° and a second voice at +93°. The second voice was nulled, and 0.7 s was muted.
+- The casualty was at −0.8° and a second voice at +93.2°. The second voice was nulled, and 0.67 s was muted.
 - Transcript: *"I'm starting to get out of my right leg out of my right calf"*.
 - The LFM returned **NORMAL** with `LegRight Closed`.
 - The region is clearly right. The start of the sentence doesn't read cleanly, so the type `Closed` can't be checked against the transcript.
@@ -84,13 +84,13 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 ![](04_knee_and_hand_injuries/overview.png)
 
-<details><summary>Steering: voice at +1°, from a face at −2.7° in the FCB frame</summary>
+<details><summary>Steering: voice at +0.5°, from a face at −2.7° in the FCB frame</summary>
 
 ![](04_knee_and_hand_injuries/steering.png)
 
 </details>
 
-- The casualty was at +1° and a second speaker at +55°. The second speaker was nulled, and 0.9 s was muted.
+- The casualty was at +0.5° and a second speaker at +55.2°. The second speaker was nulled, and 0.85 s was muted.
 - Transcript: *"I scraped my knee my right knee hurt and I burned my left hand my left hand it"*.
 - The LFM returned **NORMAL** with `LegRight Open` and `ArmLeft Burn`: a scrape is an open wound, and a burnt hand is a burn to the arm region.
 
@@ -98,13 +98,13 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 ![](05_confused_speech_abnormal/overview.png)
 
-<details><summary>Steering: voice at +4°, from a face at +9.5° in the backup C920 frame</summary>
+<details><summary>Steering: voice at +3.8°, from a face at +9.5° in the backup C920 frame</summary>
 
 ![](05_confused_speech_abnormal/steering.png)
 
 </details>
 
-- The casualty was at +4° and a second speaker at +90°. The second speaker was nulled, and 1.8 s was muted.
+- The casualty was at +3.8° and a second speaker at +89.8°. The second speaker was nulled, and 1.76 s was muted.
 - Transcript: *"it hurts here what's going on ah it hurts here here"*.
 - The LFM returned **ABNORMAL**: confused speech and cries that never name an injury. That is how the alertness classes are defined.
 - The injury step still ran (the rover always runs it) and found nothing to report.
@@ -113,13 +113,13 @@ If no face is found, the rover falls back to a given `--target`, then to straigh
 
 ![](06_injury_type_not_said/overview.png)
 
-<details><summary>Steering: voice at +10°, from a face at +6.3° in the backup C920 frame</summary>
+<details><summary>Steering: voice at +9.8°, from a face at +6.3° in the backup C920 frame</summary>
 
 ![](06_injury_type_not_said/steering.png)
 
 </details>
 
-- The casualty was at +10°, near the edge of the window but inside it. A second speaker at +122° was nulled, and 2.2 s was muted.
+- The casualty was at +9.8°, near the edge of the window but inside it. A second speaker at +122.0° was nulled, and 2.18 s was muted.
 - Transcript: *"I can't move my leg my left leg it's injured please help"*.
 - The LFM returned **NORMAL** with no injury listed. As in example 02, the region is clear (left leg) but the type isn't, so the LFM's instructions leave it out.
 - The rover gets leg injuries from the trauma vision model as well, so this is a limit of the audio branch on its own.
